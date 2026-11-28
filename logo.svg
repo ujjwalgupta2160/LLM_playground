@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deep 3D Fiberglass PCB Substrate -->
+    <linearGradient id="pcbBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#198260"/>
+      <stop offset="30%" stop-color="#0e5a41"/>
+      <stop offset="70%" stop-color="#083d2b"/>
+      <stop offset="100%" stop-color="#042217"/>
+    </linearGradient>
+
+    <!-- PCB Thickness / Side Edge -->
+    <linearGradient id="pcbEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b4632"/>
+      <stop offset="100%" stop-color="#02140d"/>
+    </linearGradient>
+
+    <!-- Fiberglass Micro-Weave -->
+    <pattern id="pcbWeave" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="none"/>
+      <path d="M0 0 H10 V10" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+      <path d="M5 0 V10 M0 5 H10" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="0.8"/>
+    </pattern>
+
+    <!-- Gold LGA Contact Pad -->
+    <radialGradient id="goldPad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="45%" stop-color="#e5be35"/>
+      <stop offset="100%" stop-color="#8a650d"/>
+    </radialGradient>
+
+    <!-- Dense Staggered Gold Test Pads -->
+    <pattern id="goldPadGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3.4" fill="url(#goldPad)"/>
+      <circle cx="10" cy="10" r="3.4" fill="url(#goldPad)"/>
+    </pattern>
+
+    <!-- SMD Transistor / Capacitor Body -->
+    <linearGradient id="smdCeramic" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b89258"/>
+      <stop offset="50%" stop-color="#8b6935"/>
+      <stop offset="100%" stop-color="#5c421b"/>
+    </linearGradient>
+    <linearGradient id="smdCapEnd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3f4f6"/>
+      <stop offset="50%" stop-color="#9ca3af"/>
+      <stop offset="100%" stop-color="#4b5563"/>
+    </linearGradient>
+
+    <!-- IHS Lower Flange Extruded Wall -->
+    <linearGradient id="ihsWall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ca3af"/>
+      <stop offset="45%" stop-color="#4b5563"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+
+    <!-- IHS Flange Top Satin Nickel -->
+    <linearGradient id="flangeMetal" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#f3f4f6"/>
+      <stop offset="22%" stop-color="#cfd4dc"/>
+      <stop offset="48%" stop-color="#979ea8"/>
+      <stop offset="72%" stop-color="#dfe3e8"/>
+      <stop offset="100%" stop-color="#828894"/>
+    </linearGradient>
+
+    <!-- Raised Inner Crown (Warm Brushed Nickel) -->
+    <linearGradient id="crownMetal" x1="12%" y1="4%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#eae9e4"/>
+      <stop offset="26%" stop-color="#d6d4ce"/>
+      <stop offset="54%" stop-color="#c3c1ba"/>
+      <stop offset="78%" stop-color="#b2b0a9"/>
+      <stop offset="100%" stop-color="#cfcdc6"/>
+    </linearGradient>
+
+    <!-- Diagonal Metallic Specular Sheen -->
+    <linearGradient id="ihsSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.32)"/>
+      <stop offset="30%" stop-color="rgba(255,255,255,0.04)"/>
+      <stop offset="60%" stop-color="rgba(0,0,0,0.06)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.16)"/>
+    </linearGradient>
+
+    <!-- Brushed Metal Physical Micro-Grain -->
+    <filter id="realBrushedMetal" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.035" numOctaves="4" seed="14" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#ffffff" surfaceScale="1.15" result="diff">
+        <feDistantLight azimuth="40" elevation="56"/>
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="diff" mode="multiply" result="lit"/>
+      <feComposite in="lit" in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <!-- Deep Multi-Layer 3D Shadows -->
+    <filter id="pcbShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="ihsShadow" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.82"/>
+    </filter>
+    <filter id="crownShadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 3D PCB THICKNESS & SUBSTRATE -->
+  <rect x="24" y="34" width="464" height="464" rx="10" fill="url(#pcbEdge)" filter="url(#pcbShadow)"/>
+  <rect x="24" y="24" width="464" height="464" rx="10" fill="url(#pcbBase)" stroke="#042117" stroke-width="4"/>
+  <rect x="24" y="24" width="464" height="464" rx="10" fill="url(#pcbWeave)"/>
+  <rect x="28" y="28" width="456" height="456" rx="8" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+
+  <!-- 2. COPPER PCB TRACES & MICRO-VIAS -->
+  <g stroke="rgba(52, 211, 153, 0.25)" stroke-width="1.6" fill="none">
+    <path d="M84 48 L112 76 M140 30 L140 72 M176 30 L176 72 M336 30 L336 72 M372 30 L372 72 M428 48 L400 76"/>
+    <path d="M84 464 L112 436 M140 482 L140 440 M176 482 L176 440 M336 482 L336 440 M372 482 L372 440 M428 464 L400 436"/>
+    <path d="M30 140 L72 140 M30 176 L72 176 M30 336 L72 336 M30 372 L72 372"/>
+    <path d="M482 140 L440 140 M482 176 L440 176 M482 336 L440 336 M482 372 L440 372"/>
+  </g>
+
+  <!-- 3. DENSE GOLD TEST-PAD ARRAYS & FIDUCIALS -->
+  <rect x="104" y="34" width="184" height="24" fill="url(#goldPadGrid)"/>
+  <circle cx="42" cy="42" r="8" fill="url(#goldPad)"/>
+  <circle cx="468" cy="42" r="5" fill="url(#goldPad)"/>
+  <circle cx="40" cy="84" r="4" fill="url(#goldPad)"/>
+  <circle cx="48" cy="94" r="4" fill="url(#goldPad)"/>
+  <circle cx="40" cy="102" r="4" fill="url(#goldPad)"/>
+  <circle cx="470" cy="470" r="5.5" fill="url(#goldPad)"/>
+  <!-- Pin-1 Orientation Triangle -->
+  <polygon points="30,456 56,482 30,482" fill="#e5be35"/>
+
+  <!-- 4. SMD TRANSISTORS & MLCC CAPACITORS AROUND THE DIE -->
+  <g id="smd-transistors">
+    <!-- Top row SMD capacitors -->
+    <g transform="translate(306, 38)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(332, 38)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(358, 38)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(384, 38)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+
+    <!-- Left-edge SOT-23 3-pin SMD Transistors -->
+    <g transform="translate(36, 128)">
+      <rect x="3" y="2" width="12" height="18" rx="1.5" fill="#18181b" stroke="#3f3f46" stroke-width="0.8"/>
+      <rect x="0" y="5" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="0" y="14" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="14" y="9.5" width="4" height="3" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(36, 158)">
+      <rect x="3" y="2" width="12" height="18" rx="1.5" fill="#18181b" stroke="#3f3f46" stroke-width="0.8"/>
+      <rect x="0" y="5" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="0" y="14" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="14" y="9.5" width="4" height="3" fill="url(#smdCapEnd)"/>
+    </g>
+
+    <!-- Right-edge SOT-23 3-pin SMD Transistors & Capacitors -->
+    <g transform="translate(458, 128)">
+      <rect x="3" y="2" width="12" height="18" rx="1.5" fill="#18181b" stroke="#3f3f46" stroke-width="0.8"/>
+      <rect x="14" y="5" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="14" y="14" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="0" y="9.5" width="4" height="3" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(458, 344)">
+      <rect x="3" y="2" width="12" height="18" rx="1.5" fill="#18181b" stroke="#3f3f46" stroke-width="0.8"/>
+      <rect x="14" y="5" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="14" y="14" width="4" height="3" fill="url(#smdCapEnd)"/>
+      <rect x="0" y="9.5" width="4" height="3" fill="url(#smdCapEnd)"/>
+    </g>
+
+    <!-- Bottom-left & bottom-right SMD arrays -->
+    <g transform="translate(88, 462)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(114, 462)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(140, 462)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(356, 462)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(382, 462)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+    <g transform="translate(408, 462)">
+      <rect x="0" y="0" width="16" height="8" rx="1.5" fill="url(#smdCeramic)"/>
+      <rect x="0" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+      <rect x="12.5" y="0" width="3.5" height="8" fill="url(#smdCapEnd)"/>
+    </g>
+  </g>
+
+  <!-- Faint PCB Serial Silkscreen -->
+  <text x="44" y="305" font-family="monospace" font-size="15" font-weight="600" fill="rgba(255,255,255,0.22)" transform="rotate(-90 44 305)">G35740 01 S71</text>
+
+  <!-- Bottom Black SMD Epoxy Capacitor Block -->
+  <rect x="176" y="452" width="160" height="24" rx="4" fill="#111113" stroke="#27272a" stroke-width="2"/>
+  <rect x="196" y="458" width="48" height="12" rx="1.5" fill="#27272a"/>
+  <text x="288" y="469" text-anchor="middle" font-family="monospace" font-size="14" fill="#a1a1aa">0475</text>
+
+  <!-- 5. 3D EXTRUDED IHS LOWER WALL (DEPTH LAYER) -->
+  <g filter="url(#ihsShadow)">
+    <path d="
+      M 108 74 L 404 74 Q 440 74 440 110 L 440 162 Q 440 178 454 186 L 462 192 Q 468 198 468 210 L 468 322 Q 468 334 462 340 L 454 346 Q 440 354 440 370 L 440 422 Q 440 458 404 458 L 108 458 Q 72 458 72 422 L 72 370 Q 72 354 58 346 L 50 340 Q 44 334 44 322 L 44 210 Q 44 198 50 192 L 58 186 Q 72 178 72 162 L 72 110 Q 72 74 108 74 Z"
+      fill="url(#ihsWall)"/>
+  </g>
+
+  <!-- 6. STEPPED LGA SILVER IHS FLANGE -->
+  <path d="
+    M 108 64 L 404 64 Q 440 64 440 100 L 440 152 Q 440 168 454 176 L 462 182 Q 468 188 468 200 L 468 312 Q 468 324 462 330 L 454 336 Q 440 344 440 360 L 440 412 Q 440 448 404 448 L 108 448 Q 72 448 72 412 L 72 360 Q 72 344 58 336 L 50 330 Q 44 324 44 312 L 44 200 Q 44 188 50 182 L 58 176 Q 72 168 72 152 L 72 100 Q 72 64 108 64 Z"
+    fill="url(#flangeMetal)" stroke="#4b5563" stroke-width="3"/>
+
+  <!-- Specular Chamfer Highlight on Flange -->
+  <path d="
+    M 112 70 L 400 70 Q 434 70 434 104 L 434 156 Q 434 172 448 180 L 456 186 Q 462 192 462 204 L 462 308 Q 462 320 456 326 L 448 332 Q 434 340 434 356 L 434 408 Q 434 442 400 442 L 112 442 Q 78 442 78 408 L 78 356 Q 78 340 64 332 L 56 326 Q 50 320 50 308 L 50 204 Q 50 192 56 186 L 64 180 Q 78 172 78 156 L 78 104 Q 78 70 112 70 Z"
+    fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/>
+
+  <!-- Top-Right IHS Vent Pinhole -->
+  <circle cx="412" cy="92" r="5.5" fill="#52525b" stroke="#f3f4f6" stroke-width="1.8"/>
+
+  <!-- 7. RAISED 3D INNER BRUSHED NICKEL PLATEAU -->
+  <g filter="url(#crownShadow)">
+    <rect x="96" y="92" width="320" height="328" rx="42" fill="url(#crownMetal)" stroke="#6b7280" stroke-width="3"/>
+  </g>
+  <rect x="96" y="92" width="320" height="328" rx="42" fill="url(#crownMetal)" filter="url(#realBrushedMetal)" opacity="0.9"/>
+  <rect x="96" y="92" width="320" height="328" rx="42" fill="url(#ihsSheen)"/>
+  <!-- Inner Plateau Specular Rim -->
+  <rect x="101" y="97" width="310" height="318" rx="38" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.2"/>
+
+  <!-- 8. PROMINENT 3D LASER-ETCHED "U" + SUBTLE "UJJWAL" SIGNATURE -->
+  <g>
+    <!-- Subtle recessed highlight behind U for 3D engraved depth -->
+    <text x="256" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="198" font-weight="700" fill="rgba(255,255,255,0.45)">U</text>
+    <!-- Main bold prominent U -->
+    <text x="256" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="198" font-weight="700" fill="#0d0e11" stroke="#27272a" stroke-width="1.5">U</text>
+    <!-- Subtle laser-etched UJJWAL signature beneath -->
+    <text x="256" y="362" text-anchor="middle" font-family="monospace" font-size="21" font-weight="700" letter-spacing="7" fill="#3f434a" opacity="0.88">UJJWAL</text>
+  </g>
+</svg>

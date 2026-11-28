@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ujjwal // LLM Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="codex-shell">
+    <!-- ===================== LEFT CODEX SIDEBAR ===================== -->
+    <aside class="codex-sidebar">
+      <div class="sidebar-top">
+        <div class="codex-brand">
+          <img src="logo.svg" alt="Ujjwal Logo" class="ujjwal-logo-img">
+          <span class="codex-brand-name textured-wordmark">UJJWAL</span>
+          <span class="codex-env-badge">GROQ</span>
+        </div>
+
+        <button id="clearChatBtn" class="new-task-btn" title="Start a new task">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New task</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">PRESET TASKS</div>
+        <div class="sidebar-nav">
+          <button type="button" class="sidebar-task-item mode-menu-item" data-mode="engineering">
+            <span class="task-dot dot-blue"></span>
+            <div class="task-item-info">
+              <span class="task-item-title">Systems &amp; Architecture</span>
+              <span class="task-item-sub">Temp 0.2 · 700 tok</span>
+            </div>
+          </button>
+
+          <button type="button" class="sidebar-task-item mode-menu-item" data-mode="mathematical">
+            <span class="task-dot dot-purple"></span>
+            <div class="task-item-info">
+              <span class="task-item-title">Mathematical &amp; Logic</span>
+              <span class="task-item-sub">Temp 0.1 · Reasoning</span>
+            </div>
+          </button>
+
+          <button type="button" class="sidebar-task-item mode-menu-item" data-mode="practical">
+            <span class="task-dot dot-emerald"></span>
+            <div class="task-item-info">
+              <span class="task-item-title">Practical &amp; Business</span>
+              <span class="task-item-sub">Temp 0.6 · 400 tok</span>
+            </div>
+          </button>
+
+          <button type="button" class="sidebar-task-item mode-menu-item" data-mode="creative">
+            <span class="task-dot dot-amber"></span>
+            <div class="task-item-info">
+              <span class="task-item-title">Creative Exploration</span>
+              <span class="task-item-sub">Temp 1.2 · 600 tok</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-row">
+          <span class="live-pulse"></span>
+          <span class="live-badge">API Connected</span>
+        </div>
+        <div class="sidebar-hint">
+          <span>Model &amp; parameters in top bar</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== RIGHT WORKSPACE COLUMN ===================== -->
+    <div class="codex-workspace">
+      <!-- TOP HEADER BAR -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="workspace-crumb">
+            <span class="crumb-muted">workspace</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-active">playground</span>
+          </div>
+
+          <div class="model-picker-container">
+            <span class="model-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </span>
+            <div class="model-picker">
+              <select id="model" aria-label="Model"></select>
+              <span id="modelsStatus">Fallback list — paste a key to load live models</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="viewCodeBtn" class="action-btn-ghost" title="View request as cURL and Python">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            <span>Code</span>
+          </button>
+
+          <button id="toggleTelemetryBtn" class="action-btn-ghost" title="Toggle Inspector &amp; Metrics">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="15" y1="3" x2="15" y2="21"/>
+            </svg>
+            <span>Inspector</span>
+          </button>
+
+          <div class="dropdown-wrapper">
+            <button id="settingsDropdownToggle" class="action-btn-highlight" aria-haspopup="true" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Parameters</span>
+              <svg class="chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+
+            <!-- SETTINGS & API KEY DROPDOWN -->
+            <div id="settingsDropdownMenu" class="settings-dropdown" hidden>
+              <div class="dropdown-header">
+                <div class="dropdown-title">
+                  <span>Model Parameters &amp; Key</span>
+                </div>
+                <button id="closeSettingsDropdown" class="close-icon-btn">✕</button>
+              </div>
+
+              <div class="dropdown-body">
+                <div class="menu-section">
+                  <div class="menu-section-head">
+                    <label class="field" for="apiKey">
+                      <span>Groq API Key</span>
+                      <button type="button" class="info-btn" data-info="apiKey">ⓘ</button>
+                    </label>
+                    <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="mini-link">Get key ↗</a>
+                  </div>
+                  <div class="input-with-icon">
+                    <input id="apiKey" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+                    <button id="toggleKeyVisibility" type="button" class="icon-toggle-btn" title="Toggle visibility">
+                      <svg id="eyeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="row key-actions-row">
+                    <label class="checkbox-container">
+                      <input id="rememberKey" type="checkbox">
+                      <span class="checkmark"></span>
+                      <span class="checkbox-label">Remember in this tab</span>
+                    </label>
+                    <button id="clearKey" class="glass-btn small-btn">Clear</button>
+                  </div>
+                  <p class="note">Stored only in your browser tab's sessionStorage.</p>
+                </div>
+
+                <div class="menu-section">
+                  <div class="menu-section-head">
+                    <label class="field" for="tempRange">
+                      <span>Temperature</span>
+                      <button type="button" class="info-btn" data-info="temperature">ⓘ</button>
+                    </label>
+                    <span id="tempTag" class="param-tag">Balanced</span>
+                  </div>
+                  <div class="slider-row">
+                    <input id="tempRange" type="range" min="0" max="2" step="0.05" value="0.7">
+                    <input id="tempBox" type="number" min="0" max="2" step="0.05" value="0.7">
+                  </div>
+                </div>
+
+                <div class="menu-section">
+                  <div class="menu-section-head">
+                    <label class="field" for="maxRange">
+                      <span>Max Tokens</span>
+                      <button type="button" class="info-btn" data-info="maxTokens">ⓘ</button>
+                    </label>
+                    <span class="param-val-pill"><span id="maxTokensPillVal">300</span> tok</span>
+                  </div>
+                  <div class="slider-row">
+                    <input id="maxRange" type="range" min="50" max="1000" step="50" value="300">
+                    <input id="maxBox" type="number" min="50" max="1000" step="50" value="300">
+                  </div>
+                </div>
+
+                <div class="menu-section">
+                  <div class="menu-section-head">
+                    <label class="field" for="stopSeq">
+                      <span>Stop Sequences</span>
+                      <button type="button" class="info-btn" data-info="stopSeq">ⓘ</button>
+                    </label>
+                  </div>
+                  <input id="stopSeq" type="text" placeholder="e.g. Input:, ###">
+                </div>
+
+                <div class="menu-section toggles-section">
+                  <div class="toggle-card">
+                    <div class="toggle-info">
+                      <div class="toggle-title">
+                        <label class="toggle-label" for="webSearch">Web search</label>
+                        <button type="button" class="info-btn" data-info="webSearch">ⓘ</button>
+                      </div>
+                      <div id="webSearchReason" class="reason"></div>
+                    </div>
+                    <label class="switch-wrapper">
+                      <input id="webSearch" type="checkbox" class="switch">
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-divider"></div>
+
+                  <div class="toggle-card">
+                    <div class="toggle-info">
+                      <div class="toggle-title">
+                        <label class="toggle-label" for="reasoning">Reasoning</label>
+                        <button type="button" class="info-btn" data-info="reasoning">ⓘ</button>
+                      </div>
+                      <div id="reasoningReason" class="reason"></div>
+                    </div>
+                    <label class="switch-wrapper">
+                      <input id="reasoning" type="checkbox" class="switch">
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <button id="resetBtn" class="reset-action-btn">
+                  <span>Reset conversation</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN STUDIO BODY -->
+      <main class="minimalist-layout">
+        <section class="main-canvas">
+          <!-- Binary Matrix Rain Background (active while LLM thinks/streams) -->
+          <canvas id="matrixCanvas" class="matrix-bg" aria-hidden="true"></canvas>
+
+          <!-- Chat Feed -->
+          <div id="transcript" class="chat-feed">
+            <!-- Codex Welcome Screen -->
+            <div id="welcomeDeck" class="welcome-deck">
+              <div class="welcome-header">
+                <div class="welcome-emblem">
+                  <img src="logo.svg" alt="Ujjwal Logo" class="welcome-logo-img">
+                </div>
+                <h2>What are we building today?</h2>
+                <p>Select a starter task to calibrate temperature, token limits, and reasoning, or type any prompt below.</p>
+              </div>
+
+              <div class="mode-cards-grid">
+                <div class="mode-card" data-mode="engineering">
+                  <div class="mode-card-top">
+                    <span class="mode-tag tag-blue">ENGINEERING</span>
+                    <span class="mode-badge">Temp 0.2</span>
+                  </div>
+                  <h3>Systems &amp; Architecture</h3>
+                  <p>Refactor async event loops, design distributed backends, and generate strict schemas.</p>
+                  <div class="mode-footer">
+                    <span>700 max tokens · Reasoning</span>
+                    <span class="arrow-indicator">↗</span>
+                  </div>
+                </div>
+
+                <div class="mode-card" data-mode="mathematical">
+                  <div class="mode-card-top">
+                    <span class="mode-tag tag-purple">LOGIC</span>
+                    <span class="mode-badge">Temp 0.1</span>
+                  </div>
+                  <h3>Mathematical &amp; Logic</h3>
+                  <p>Chain-of-thought proofs, formal algorithms, and step-by-step constraint verification.</p>
+                  <div class="mode-footer">
+                    <span>800 max tokens · Reasoning</span>
+                    <span class="arrow-indicator">↗</span>
+                  </div>
+                </div>
+
+                <div class="mode-card" data-mode="practical">
+                  <div class="mode-card-top">
+                    <span class="mode-tag tag-emerald">BRIEFING</span>
+                    <span class="mode-badge">Temp 0.6</span>
+                  </div>
+                  <h3>Practical &amp; Business</h3>
+                  <p>Technical briefings, decision matrices, architecture comparisons, and TCO analysis.</p>
+                  <div class="mode-footer">
+                    <span>400 max tokens</span>
+                    <span class="arrow-indicator">↗</span>
+                  </div>
+                </div>
+
+                <div class="mode-card" data-mode="creative">
+                  <div class="mode-card-top">
+                    <span class="mode-tag tag-amber">IDEATION</span>
+                    <span class="mode-badge">Temp 1.2</span>
+                  </div>
+                  <h3>Creative Exploration</h3>
+                  <p>High-variance brainstorming, conceptual synthesis, and divergent exploration.</p>
+                  <div class="mode-footer">
+                    <span>600 max tokens</span>
+                    <span class="arrow-indicator">↗</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Codex Floating Composer -->
+          <div class="composer-stage">
+            <div class="composer-container">
+              <div class="textarea-wrapper">
+                <textarea id="prompt" spellcheck="false" aria-label="Prompt" placeholder="Describe a task, paste code, or ask a question..."></textarea>
+              </div>
+
+              <div class="composer-row">
+                <div class="composer-left-info">
+                  <div class="mode-menu-wrapper">
+                    <button id="modeMenuToggle" type="button" class="active-mode-btn" aria-haspopup="true" aria-expanded="false" title="Switch mode">
+                      <span class="mode-dot"></span>
+                      <span id="currentModeLabel">Custom Mode</span>
+                      <svg class="mode-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                      </svg>
+                    </button>
+
+                    <div id="modeDropdownMenu" class="mode-dropdown-menu" hidden>
+                      <div class="mode-menu-header">Task Presets</div>
+                      <button type="button" class="mode-menu-item" data-mode="engineering">
+                        <span class="task-dot dot-blue"></span>
+                        <div class="mode-item-text">
+                          <div class="mode-item-title">Systems &amp; Architecture</div>
+                          <div class="mode-item-meta">Temp 0.2 · 700 tokens</div>
+                        </div>
+                      </button>
+                      <button type="button" class="mode-menu-item" data-mode="mathematical">
+                        <span class="task-dot dot-purple"></span>
+                        <div class="mode-item-text">
+                          <div class="mode-item-title">Mathematical &amp; Logic</div>
+                          <div class="mode-item-meta">Temp 0.1 · 800 tokens</div>
+                        </div>
+                      </button>
+                      <button type="button" class="mode-menu-item" data-mode="practical">
+                        <span class="task-dot dot-emerald"></span>
+                        <div class="mode-item-text">
+                          <div class="mode-item-title">Practical &amp; Business</div>
+                          <div class="mode-item-meta">Temp 0.6 · 400 tokens</div>
+                        </div>
+                      </button>
+                      <button type="button" class="mode-menu-item" data-mode="creative">
+                        <span class="task-dot dot-amber"></span>
+                        <div class="mode-item-text">
+                          <div class="mode-item-title">Creative Exploration</div>
+                          <div class="mode-item-meta">Temp 1.2 · 600 tokens</div>
+                        </div>
+                      </button>
+                      <div class="mode-menu-divider"></div>
+                      <button type="button" class="mode-menu-item" data-mode="custom">
+                        <span class="task-dot dot-zinc"></span>
+                        <div class="mode-item-text">
+                          <div class="mode-item-title">Custom Mode</div>
+                          <div class="mode-item-meta">Manual parameters</div>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="verdict-mini">
+                    <span id="verdict" class="verdict">ZERO-SHOT</span>
+                    <button type="button" class="info-btn" data-info="shotLearning">ⓘ</button>
+                  </div>
+                  <span id="promptCharCount" class="char-counter">0 chars</span>
+                </div>
+
+                <div class="composer-right-actions">
+                  <span class="composer-shortcuts"><kbd>⌘</kbd>+<kbd>↵</kbd></span>
+                  <button id="sendBtn" class="primary send-btn" title="Run prompt">
+                    <span class="btn-text">Run</span>
+                    <svg class="send-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <line x1="12" y1="19" x2="12" y2="5"></line>
+                      <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLLAPSIBLE INSPECTOR / TELEMETRY DRAWER -->
+        <aside id="telemetryDrawer" class="telemetry-drawer" hidden>
+          <div class="drawer-header">
+            <div class="drawer-title">
+              <span>Inspector</span>
+            </div>
+            <button id="closeTelemetryDrawer" class="close-icon-btn">✕</button>
+          </div>
+
+          <div class="drawer-content">
+            <div class="telemetry-block">
+              <div class="block-head">
+                <h3>Latency &amp; Throughput</h3>
+                <button type="button" class="info-btn" data-info="telemetry">ⓘ</button>
+              </div>
+              <div class="speed-cards-grid">
+                <div class="speed-card">
+                  <div id="speedTtft" class="big">–</div>
+                  <div class="label">
+                    <span>TTFT (ms)</span>
+                    <button type="button" class="info-btn mini" data-info="ttft">ⓘ</button>
+                  </div>
+                </div>
+                <div class="speed-card">
+                  <div id="speedTotal" class="big">–</div>
+                  <div class="label">
+                    <span>Latency (s)</span>
+                  </div>
+                </div>
+                <div class="speed-card">
+                  <div id="speedTps" class="big">–</div>
+                  <div class="label">
+                    <span>Tok / Sec</span>
+                    <button type="button" class="info-btn mini" data-info="tps">ⓘ</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="telemetry-block">
+              <div class="block-head">
+                <h3>Token Usage</h3>
+                <button type="button" class="info-btn" data-info="quota">ⓘ</button>
+              </div>
+              <table class="usage">
+                <tr><td>Input tokens</td><td id="useInput" class="num">–</td></tr>
+                <tr><td>Reasoning tokens</td><td id="useReasoning" class="num">–</td></tr>
+                <tr><td>Output tokens</td><td id="useOutput" class="num">–</td></tr>
+                <tr class="total-row"><td><b>Total</b></td><td id="useTotal" class="num">–</td></tr>
+                <tr class="rate-limit-row">
+                  <td>
+                    <span>Tokens left / min</span>
+                    <span id="useReset" class="small-grey"></span>
+                  </td>
+                  <td id="useLeft" class="num">–</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="telemetry-block">
+              <div class="block-head">
+                <h3>Prompt Analysis</h3>
+              </div>
+              <p id="analysisSource" class="note"></p>
+              <div id="chips" class="chips"></div>
+              <ul id="whyList" class="why"></ul>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- INFO POPOVER -->
+  <div id="infoPopover" class="info-popover" hidden>
+    <div class="popover-head">
+      <span id="popoverTitle" class="popover-title">Concept Info</span>
+      <button id="closeInfoPopover" class="popover-close">✕</button>
+    </div>
+    <div id="popoverContent" class="popover-content"></div>
+  </div>
+
+  <!-- VIEW CODE MODAL -->
+  <div id="codeModal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-top-bar">
+        <div class="modal-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <h3>Export Request</h3>
+        </div>
+        <button id="closeCode" class="close-icon-btn">✕</button>
+      </div>
+
+      <div class="modal-body-scroll">
+        <p class="note modal-intro">Generated from the current parameters, conversation history, and prompt text. Set <code>GROQ_API_KEY</code> in your environment before running.</p>
+
+        <div class="code-section">
+          <div class="code-head">
+            <div class="code-label">
+              <span class="lang-badge">cURL</span>
+              <span>HTTP Streaming Request</span>
+            </div>
+            <button class="glass-btn small" data-copy-target="curlCode">Copy</button>
+          </div>
+          <div class="code-pre-wrapper">
+            <pre id="curlCode"></pre>
+          </div>
+        </div>
+
+        <div class="code-section">
+          <div class="code-head">
+            <div class="code-label">
+              <span class="lang-badge python">Python</span>
+              <span>OpenAI SDK (Groq Base URL)</span>
+            </div>
+            <button class="glass-btn small" data-copy-target="pythonCode">Copy</button>
+          </div>
+          <div class="code-pre-wrapper">
+            <pre id="pythonCode"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
