@@ -2,6 +2,7 @@
 
 A clean, Codex-inspired LLM engineering playground and inference workspace powered by the **Groq API**, featuring a custom 3D CPU processor logo and a Matrix binary-rain thinking background animation.
 
+- **Live Website**: [https://llmplayground-jet.vercel.app/](https://llmplayground-jet.vercel.app/)
 - **GitHub Repository**: [https://github.com/ujjwalgupta2160/LLM_playground](https://github.com/ujjwalgupta2160/LLM_playground)
 
 ---
